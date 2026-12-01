@@ -1,0 +1,37 @@
+--- a/IOKit/network/IONetworkController.h
++++ b/IOKit/network/IONetworkController.h
+@@ -1,3 +1,4 @@
++struct IOMbufQueue;
+ /*
+  * Copyright (c) 1998-2008 Apple Inc. All rights reserved.
+  *
+@@ -1498,10 +1499,25 @@
+     OSMetaClassDeclareReservedUsed( IONetworkController,  0); // getDebuggerLinkStatus
+     OSMetaClassDeclareReservedUsed( IONetworkController,  1); // setDebuggerMode
+ 
+-    OSMetaClassDeclareReservedUnused( IONetworkController,  2);
+-    OSMetaClassDeclareReservedUnused( IONetworkController,  3);
+-    OSMetaClassDeclareReservedUnused( IONetworkController,  4);
+-    OSMetaClassDeclareReservedUnused( IONetworkController,  5);
++    virtual IOReturn outputStart(
++                        IONetworkInterface *    interface,
++                        IOOptionBits            options );
++    OSMetaClassDeclareReservedUsed( IONetworkController,  2);
++    virtual IOReturn setInputPacketPollingEnable(
++                        IONetworkInterface *    interface,
++                        bool                    enabled );
++    OSMetaClassDeclareReservedUsed( IONetworkController,  3);
++    virtual void     pollInputPackets(
++                        IONetworkInterface *    interface,
++                        uint32_t                maxCount,
++                        IOMbufQueue *           pollQueue,
++                        void *                  context );
++    OSMetaClassDeclareReservedUsed( IONetworkController,  4);
++    virtual IOReturn networkInterfaceNotification(
++                        IONetworkInterface * interface,
++                        uint32_t 			 type,
++                        void * 				 argument );
++    OSMetaClassDeclareReservedUsed( IONetworkController,  5);
+     
+ public:
+ /*! @function allocatePacketNoWait

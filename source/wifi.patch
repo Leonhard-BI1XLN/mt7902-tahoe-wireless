@@ -1,0 +1,251 @@
+--- a/src/core/WTLWireless.cpp
++++ b/src/core/WTLWireless.cpp
+@@ -173,7 +173,7 @@
+         return true;
+     }
+     if (chip->optInArg) {                       // matched, but runs only when the boot-arg says 1: report only, no register access
+-        uint32_t on = 0;
++        uint32_t on = chip->id == 0x7902 && getProperty("MtkEnableMT7902") == kOSBooleanTrue;
+         PE_parse_boot_argn(chip->optInArg, &on, sizeof(on));
+         setProperty("MtkChipMatched", chip->name);
+         if (on != 1) {
+--- a/src/core/Info.plist
++++ b/src/core/Info.plist
+@@ -29,7 +29,7 @@
+ 			<key>IOClass</key>
+ 			<string>WTLWireless</string>
+ 			<key>IOPCIPrimaryMatch</key>
+-			<string>0x792514c3 0x071714c3 0x792714c3 0x663914c3 0x073814c3 0x790214c3</string>
++			<string>0x790214c3</string>
+ 			<key>IOProbeScore</key>
+ 			<integer>5000</integer>
+ 			<key>IOProviderClass</key>
+@@ -39,14 +39,11 @@
+ 			<key>MtkAutoNetworks</key>
+ 			<array/>
+ 			<key>MtkAutoOpenSsids</key>
+-			<array>
+-				<string>Boingo 5GHz</string>
+-				<string>Boingo</string>
+-			</array>
++			<array/>
+ 			<key>MtkDataRate</key>
+ 			<integer>0</integer>
+ 			<key>MtkFrontEnd</key>
+-			<string>ethernet</string>
++			<string>native</string>
+ 			<key>MtkHt</key>
+ 			<true/>
+ 			<key>MtkMaxBw</key>
+@@ -58,6 +55,8 @@
+ 			<key>MtkStallSec</key>
+ 			<integer>8</integer>
+ 			<key>MtkTxBa</key>
++			<true/>
++			<key>MtkEnableMT7902</key>
+ 			<true/>
+ 		</dict>
+ 	</dict>
+--- a/src/native/Info.plist
++++ b/src/native/Info.plist
+@@ -40,166 +40,49 @@
+ 				<array>
+ 					<dict>
+ 						<key>Build</key>
+-						<string>24H241</string>
++						<string>25G342</string>
++						<key>Xnu</key>
++						<string>xnu-12377.161.15.701.48~2</string>
+ 						<key>Sizes</key>
+ 						<dict>
++							<key>IO80211Controller</key>
++							<integer>296</integer>
++							<key>IO80211WorkQueue</key>
++							<integer>80</integer>
+ 							<key>IO80211CommandGate</key>
+ 							<integer>24</integer>
+-							<key>IO80211Controller</key>
+-							<integer>296</integer>
+-							<key>IO80211InfraInterface</key>
+-							<integer>288</integer>
+-							<key>IO80211InfraProtocol</key>
+-							<integer>288</integer>
+-							<key>IO80211SkywalkInterface</key>
+-							<integer>280</integer>
+-							<key>IO80211WorkQueue</key>
+-							<integer>80</integer>
+-							<key>IOSkywalkEthernetInterface</key>
+-							<integer>272</integer>
+ 							<key>IOSkywalkInterface</key>
+ 							<integer>176</integer>
+ 							<key>IOSkywalkNetworkInterface</key>
+-							<integer>208</integer>
+-							<key>IOSkywalkPacketBufferPool</key>
+-							<integer>184</integer>
+-							<key>IOSkywalkPacketQueue</key>
+-							<integer>216</integer>
+-							<key>IOSkywalkRxCompletionQueue</key>
+-							<integer>312</integer>
+-							<key>IOSkywalkRxSubmissionQueue</key>
+-							<integer>320</integer>
+-							<key>IOSkywalkTxCompletionQueue</key>
+-							<integer>296</integer>
+-							<key>IOSkywalkTxSubmissionQueue</key>
+-							<integer>360</integer>
+-						</dict>
+-						<key>Xnu</key>
+-						<string>xnu-11417.140.69.713.47~2</string>
+-					</dict>
+-					<dict>
+-						<key>Build</key>
+-						<string>25G241</string>
+-						<key>Sizes</key>
+-						<dict>
+-							<key>IO80211CommandGate</key>
+-							<integer>24</integer>
+-							<key>IO80211Controller</key>
++							<integer>224</integer>
++							<key>IOSkywalkEthernetInterface</key>
++							<integer>288</integer>
++							<key>IO80211SkywalkInterface</key>
+ 							<integer>296</integer>
+ 							<key>IO80211InfraInterface</key>
+ 							<integer>304</integer>
+ 							<key>IO80211InfraProtocol</key>
+ 							<integer>304</integer>
+-							<key>IO80211SkywalkInterface</key>
+-							<integer>296</integer>
+-							<key>IO80211WorkQueue</key>
+-							<integer>80</integer>
+-							<key>IOSkywalkEthernetInterface</key>
+-							<integer>288</integer>
+-							<key>IOSkywalkInterface</key>
+-							<integer>176</integer>
+-							<key>IOSkywalkNetworkInterface</key>
+-							<integer>224</integer>
+ 							<key>IOSkywalkPacketBufferPool</key>
+ 							<integer>192</integer>
+ 							<key>IOSkywalkPacketQueue</key>
+ 							<integer>216</integer>
+-							<key>IOSkywalkRxCompletionQueue</key>
+-							<integer>312</integer>
++							<key>IOSkywalkTxSubmissionQueue</key>
++							<integer>360</integer>
+ 							<key>IOSkywalkRxSubmissionQueue</key>
+ 							<integer>336</integer>
+ 							<key>IOSkywalkTxCompletionQueue</key>
+ 							<integer>312</integer>
+-							<key>IOSkywalkTxSubmissionQueue</key>
+-							<integer>360</integer>
+-						</dict>
+-						<key>Xnu</key>
+-						<string>xnu-12377.161.15.700.19~2</string>
+-					</dict>
+-					<dict>
+-						<key>Build</key>
+-						<string>25G332</string>
+-						<key>Sizes</key>
+-						<dict>
+-							<key>IO80211CommandGate</key>
+-							<integer>24</integer>
+-							<key>IO80211Controller</key>
+-							<integer>296</integer>
+-							<key>IO80211InfraInterface</key>
+-							<integer>304</integer>
+-							<key>IO80211InfraProtocol</key>
+-							<integer>304</integer>
+-							<key>IO80211SkywalkInterface</key>
+-							<integer>296</integer>
+-							<key>IO80211WorkQueue</key>
+-							<integer>80</integer>
+-							<key>IOSkywalkEthernetInterface</key>
+-							<integer>288</integer>
+-							<key>IOSkywalkInterface</key>
+-							<integer>176</integer>
+-							<key>IOSkywalkNetworkInterface</key>
+-							<integer>224</integer>
+-							<key>IOSkywalkPacketBufferPool</key>
+-							<integer>192</integer>
+-							<key>IOSkywalkPacketQueue</key>
+-							<integer>216</integer>
+ 							<key>IOSkywalkRxCompletionQueue</key>
+ 							<integer>312</integer>
+-							<key>IOSkywalkRxSubmissionQueue</key>
+-							<integer>336</integer>
+-							<key>IOSkywalkTxCompletionQueue</key>
+-							<integer>312</integer>
+-							<key>IOSkywalkTxSubmissionQueue</key>
+-							<integer>360</integer>
+ 						</dict>
+-						<key>Xnu</key>
+-						<string>xnu-12377.161.15.701.48~2</string>
+-					</dict>
+-					<dict>
+-						<key>Build</key>
+-						<string>25G416</string>
+-						<key>Sizes</key>
+-						<dict>
+-							<key>IO80211CommandGate</key>
+-							<integer>24</integer>
+-							<key>IO80211Controller</key>
+-							<integer>296</integer>
+-							<key>IO80211InfraInterface</key>
+-							<integer>304</integer>
+-							<key>IO80211InfraProtocol</key>
+-							<integer>304</integer>
+-							<key>IO80211SkywalkInterface</key>
+-							<integer>296</integer>
+-							<key>IO80211WorkQueue</key>
+-							<integer>80</integer>
+-							<key>IOSkywalkEthernetInterface</key>
+-							<integer>288</integer>
+-							<key>IOSkywalkInterface</key>
+-							<integer>176</integer>
+-							<key>IOSkywalkNetworkInterface</key>
+-							<integer>224</integer>
+-							<key>IOSkywalkPacketBufferPool</key>
+-							<integer>192</integer>
+-							<key>IOSkywalkPacketQueue</key>
+-							<integer>216</integer>
+-							<key>IOSkywalkRxCompletionQueue</key>
+-							<integer>312</integer>
+-							<key>IOSkywalkRxSubmissionQueue</key>
+-							<integer>336</integer>
+-							<key>IOSkywalkTxCompletionQueue</key>
+-							<integer>312</integer>
+-							<key>IOSkywalkTxSubmissionQueue</key>
+-							<integer>360</integer>
+-						</dict>
+-						<key>Xnu</key>
+-						<string>xnu-12377.161.15.702.13~1</string>
+ 					</dict>
+ 				</array>
+ 			</dict>
+ 			<key>MtkNativeEnabled</key>
+ 			<true/>
+ 			<key>MtkNativeInterface</key>
+-			<false/>
++			<true/>
+ 		</dict>
+ 	</dict>
+ 	<key>OSBundleLibraries</key>
+--- a/build.sh
++++ b/build.sh
+@@ -42,7 +42,7 @@
+ 
+ # the SDK marks IOPCIDevice and IOEthernet* deprecated (DriverKit); MacKernelSDK in the Linux build does not
+ FLAGS="-arch x86_64 -mmacosx-version-min=10.15 -mkernel -nostdinc -fno-builtin -fno-common -fno-stack-protector
+- -DKERNEL -DKERNEL_PRIVATE -DDRIVER_PRIVATE -DAPPLE -DNeXT -isystem $RES/include -I$K -O2 -g0 -Wall -Wno-unused-parameter
++ -DKERNEL -DKERNEL_PRIVATE -DDRIVER_PRIVATE -DAPPLE -DNeXT -isystem $RES/include -Itahoe-sdk -I$K -O2 -g0 -Wall -Wno-unused-parameter
+  -Wno-deprecated-declarations"
+ CXXFLAGS="$FLAGS -fapple-kext -std=gnu++17 -nostdinc++ -fno-exceptions -fno-rtti -fno-use-cxa-atexit
+  -fno-register-global-dtors-with-atexit -Wno-inconsistent-missing-override"
+@@ -113,7 +113,7 @@
+ # Bluetooth firmware from firmware/mt7925, checked against its SHA256SUMS and the prefix pinned in the script
+ python3 -I tools/gen_bt_firmware.py out/gen/MtkBtFirmware.c
+ BTFLAGS="-arch x86_64 -mmacosx-version-min=10.15 -mkernel -nostdinc -fno-builtin -fno-common -fno-stack-protector
+- -DKERNEL -DKERNEL_PRIVATE -DDRIVER_PRIVATE -DAPPLE -DNeXT -isystem $RES/include -I$K -O2 -Wall -Wno-unused-parameter"
++ -DKERNEL -DKERNEL_PRIVATE -DDRIVER_PRIVATE -DAPPLE -DNeXT -isystem $RES/include -Itahoe-sdk -I$K -O2 -Wall -Wno-unused-parameter"
+ clang++ $BTFLAGS -fapple-kext -std=gnu++17 -nostdinc++ -fno-exceptions -fno-rtti -fno-use-cxa-atexit -Wno-inconsistent-missing-override \
+   -c src/bt/WTLWirelessBt.cpp -o out/obj/bt/WTLWirelessBt.o
+ clang $BTFLAGS -std=gnu11 -c out/gen/MtkBtFirmware.c -o out/obj/bt/MtkBtFirmware.o

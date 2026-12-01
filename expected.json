@@ -1,0 +1,12 @@
+{
+  "WTLWireless.kext/Contents/Info.plist": "c96f04151f5c1b59d60799dd5f72c9b63a8c6517d4809bb1945c13697f9a13ce",
+  "WTLWireless.kext/Contents/MacOS/WTLWireless": "6164894ee918cb32f104849e9d1638df943dfcfa8357c531b0ac9537c0deb7a0",
+  "WTLWireless.kext/Contents/PlugIns/WTLWirelessNative.kext/Contents/Info.plist": "e624c648ad6a449f95ee9752b5779eee2f1e85e6a6f0a61c7121661c655d995e",
+  "WTLWireless.kext/Contents/PlugIns/WTLWirelessNative.kext/Contents/MacOS/WTLWirelessNative": "763f9e48cba36f2b97ed18b65cc62543c2be3fcad1ff7c5e8d15d358ef26545d",
+  "SimpleMtkBtFw.kext/Contents/Info.plist": "03c99661b71a6a85c6a17102304a3eab4ae7bf3863d0b6a6041009a073c0036d",
+  "SimpleMtkBtFw.kext/Contents/MacOS/SimpleMtkBtFw": "85c0d2d86d6654e538eff4dd086cb9ec207e3639b970a498dedf5399ee375b5e",
+  "SimpleMtkBtPatcher.kext/Contents/Info.plist": "5e0964730f2b95b7c58920296a814c3f389ec4d724878f80e2e486b239f1126a",
+  "SimpleMtkBtPatcher.kext/Contents/MacOS/SimpleMtkBtPatcher": "e8986699b5c7d30c1d911fc09705cd8a5c4d03d2ca7aa23ae76f454f228aa241",
+  "BlueToolFixup.kext/Contents/Info.plist": "a0fcdb909add9c5201f1b188f0a8a70ded80a29f29b9b8a74960cc2aff8ed85a",
+  "BlueToolFixup.kext/Contents/MacOS/BlueToolFixup": "f3244382a43866138ff449b14f1e54fb069ad3e4b14cbc753858650efdbbce52"
+}
